@@ -1,0 +1,20 @@
+{
+  "name": "losing-move",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Load a failed Sentry agent trace like a saved game, find the step that lost it, and play on from there.",
+  "type": "module",
+  "engines": { "node": ">=22.9" },
+  "scripts": {
+    "test": "node --test --test-concurrency=8 'test/*.test.js'",
+    "accuracy": "node test/accuracy.js",
+    "build:model": "swiftc -O tools/apple-model/main.swift -o tools/apple-model/apple-model",
+    "record": "node --env-file-if-exists=.env src/cli/record.js",
+    "analyse": "node --env-file-if-exists=.env src/cli/analyse.js",
+    "compare": "node src/cli/compare.js",
+    "web": "node --env-file-if-exists=.env src/cli/serve.js"
+  },
+  "dependencies": {
+    "@sentry/node": "^11.29.0"
+  }
+}

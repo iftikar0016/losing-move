@@ -1,0 +1,38 @@
+{
+ "before": {
+  "version": "v1",
+  "n": 120,
+  "wins": 73,
+  "steps": 5.466666666666667,
+  "tokens": 5108.608333333334,
+  "seconds": 6.969691666666668
+ },
+ "tries": [
+  {
+   "version": "v2",
+   "n": 120,
+   "wins": 88,
+   "steps": 6.025,
+   "tokens": 5843.316666666667,
+   "seconds": 10.170874999999997,
+   "change": 0.125,
+   "low": 0.006096136906358671,
+   "high": 0.2391491093554221,
+   "verdict": "better",
+   "added": "Choose the trip that is most likely to arrive on time, even if it costs more."
+  },
+  {
+   "version": "v3",
+   "n": 120,
+   "wins": 103,
+   "steps": 6.133333333333334,
+   "tokens": 5995.983333333334,
+   "seconds": 10.623358333333332,
+   "change": 0.25,
+   "low": 0.1393586278993909,
+   "high": 0.35306808618448465,
+   "verdict": "better",
+   "added": "When a seat that is rarely late is on hold, buy it before you do anything else."
+  }
+ ]
+}

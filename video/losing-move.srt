@@ -1,0 +1,119 @@
+1
+00:00:01,250 --> 00:00:04,900
+Tomorrow morning, a little girl turns six.
+
+2
+00:00:04,950 --> 00:00:07,930
+Her mother promised to be home by eight.
+
+3
+00:00:08,950 --> 00:00:10,720
+Then came the storm.
+
+4
+00:00:11,800 --> 00:00:14,000
+Maya has three hundred dollars,
+
+5
+00:00:14,050 --> 00:00:18,140
+and an AI agent, with one night to get her home.
+
+6
+00:00:18,320 --> 00:00:19,990
+It searches for flights.
+
+7
+00:00:20,400 --> 00:00:21,740
+It holds a seat.
+
+8
+00:00:22,400 --> 00:00:23,900
+It puts her on a plane.
+
+9
+00:00:25,500 --> 00:00:28,090
+And she gets home too late.
+
+10
+00:00:28,600 --> 00:00:30,550
+Every step said OK.
+
+11
+00:00:30,900 --> 00:00:33,400
+So which one lost the night?
+
+12
+00:00:33,450 --> 00:00:37,550
+Losing Move opens the trace from Sentry, like a saved game,
+
+13
+00:00:37,600 --> 00:00:41,000
+and plays on from every step, forty times.
+
+14
+00:00:41,050 --> 00:00:43,200
+Each window is one replay.
+
+15
+00:00:43,250 --> 00:00:45,340
+If it’s lit, she made it home.
+
+16
+00:00:46,900 --> 00:00:47,920
+Step three.
+
+17
+00:00:48,200 --> 00:00:50,750
+It held a seat on a reliable flight.
+
+18
+00:00:50,800 --> 00:00:52,140
+Then boarded the other one.
+
+19
+00:00:53,150 --> 00:00:56,950
+Before that choice, forty-nine of eighty replays got her home.
+
+20
+00:00:57,000 --> 00:00:58,700
+After it, nineteen.
+
+21
+00:00:58,980 --> 00:01:00,570
+So go back.
+
+22
+00:01:00,620 --> 00:01:03,050
+Take over, from that exact moment.
+
+23
+00:01:03,100 --> 00:01:04,080
+Buy the seat.
+
+24
+00:01:07,850 --> 00:01:09,610
+And she’s home for breakfast.
+
+25
+00:01:10,500 --> 00:01:13,330
+Most of the winning replays did just that.
+
+26
+00:01:13,620 --> 00:01:15,580
+So the agent was told to copy them.
+
+27
+00:01:16,500 --> 00:01:19,980
+Sixty-one percent of nights became eighty-six.
+
+28
+00:01:21,200 --> 00:01:24,800
+And the verdict goes back into Sentry, right beside the run.
+
+29
+00:01:28,300 --> 00:01:29,930
+Every step said OK.
+
+30
+00:01:30,300 --> 00:01:32,180
+Now you can see which one didn’t.

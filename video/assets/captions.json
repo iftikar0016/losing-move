@@ -1,0 +1,152 @@
+[
+ {
+  "from": 1.25,
+  "to": 4.9,
+  "text": "Tomorrow morning, a little girl turns six."
+ },
+ {
+  "from": 4.95,
+  "to": 7.93,
+  "text": "Her mother promised to be home by eight."
+ },
+ {
+  "from": 8.95,
+  "to": 10.72,
+  "text": "Then came the storm."
+ },
+ {
+  "from": 11.8,
+  "to": 14.0,
+  "text": "Maya has three hundred dollars,"
+ },
+ {
+  "from": 14.05,
+  "to": 18.14,
+  "text": "and an AI agent, with one night to get her home."
+ },
+ {
+  "from": 18.32,
+  "to": 19.99,
+  "text": "It searches for flights."
+ },
+ {
+  "from": 20.4,
+  "to": 21.74,
+  "text": "It holds a seat."
+ },
+ {
+  "from": 22.4,
+  "to": 23.9,
+  "text": "It puts her on a plane."
+ },
+ {
+  "from": 25.5,
+  "to": 28.09,
+  "text": "And she gets home too late."
+ },
+ {
+  "from": 28.6,
+  "to": 30.55,
+  "text": "Every step said OK."
+ },
+ {
+  "from": 30.9,
+  "to": 33.4,
+  "text": "So which one lost the night?"
+ },
+ {
+  "from": 33.45,
+  "to": 37.55,
+  "text": "Losing Move opens the trace from Sentry, like a saved game,"
+ },
+ {
+  "from": 37.6,
+  "to": 41.0,
+  "text": "and plays on from every step, forty times."
+ },
+ {
+  "from": 41.05,
+  "to": 43.2,
+  "text": "Each window is one replay."
+ },
+ {
+  "from": 43.25,
+  "to": 45.34,
+  "text": "If it’s lit, she made it home."
+ },
+ {
+  "from": 46.9,
+  "to": 47.92,
+  "text": "Step three."
+ },
+ {
+  "from": 48.2,
+  "to": 50.75,
+  "text": "It held a seat on a reliable flight."
+ },
+ {
+  "from": 50.8,
+  "to": 52.14,
+  "text": "Then boarded the other one."
+ },
+ {
+  "from": 53.15,
+  "to": 56.95,
+  "text": "Before that choice, forty-nine of eighty replays got her home."
+ },
+ {
+  "from": 57.0,
+  "to": 58.7,
+  "text": "After it, nineteen."
+ },
+ {
+  "from": 58.98,
+  "to": 60.57,
+  "text": "So go back."
+ },
+ {
+  "from": 60.62,
+  "to": 63.05,
+  "text": "Take over, from that exact moment."
+ },
+ {
+  "from": 63.1,
+  "to": 64.08,
+  "text": "Buy the seat."
+ },
+ {
+  "from": 67.85,
+  "to": 69.61,
+  "text": "And she’s home for breakfast."
+ },
+ {
+  "from": 70.5,
+  "to": 73.33,
+  "text": "Most of the winning replays did just that."
+ },
+ {
+  "from": 73.62,
+  "to": 75.58,
+  "text": "So the agent was told to copy them."
+ },
+ {
+  "from": 76.5,
+  "to": 79.98,
+  "text": "Sixty-one percent of nights became eighty-six."
+ },
+ {
+  "from": 81.2,
+  "to": 84.8,
+  "text": "And the verdict goes back into Sentry, right beside the run."
+ },
+ {
+  "from": 88.3,
+  "to": 89.93,
+  "text": "Every step said OK."
+ },
+ {
+  "from": 90.3,
+  "to": 92.18,
+  "text": "Now you can see which one didn’t."
+ }
+]

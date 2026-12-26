@@ -1,0 +1,11 @@
+[
+ "Loaded from Sentry: maya-32b2521f, and 119 more nights by the same agent.",
+ "",
+ "maya-32b2521f  lost, home 08:20, 39 night(s) went this way.",
+ "  1. search_flights    60% ->  65% ->  65%   best possible  94%   ",
+ "  2. hold_seat         65% ->  65% ->  65%   best possible  95%   ",
+ "  3. board_northbird   65% ->  18% ->   0%   best possible  95%   losing_move",
+ "  4. shuttle_home       0% ->   0% ->   0%   best possible   0%   already_lost",
+ "  LOSING MOVE: step 3 board_northbird. New replays: 49/80 before, 19/80 after. Change -38 points, 95% interval -50 to -22.",
+ "  From that moment, by first move: buy_flight 22/23, board_northbird 7/40, search_ground 0/1"
+]

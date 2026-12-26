@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Losing Move, the film</title>
+<style>
+@font-face{font-family:Overpass;font-weight:400;src:url(/node_modules/@fontsource/overpass/files/overpass-latin-400-normal.woff2)}
+@font-face{font-family:Overpass;font-weight:600;src:url(/node_modules/@fontsource/overpass/files/overpass-latin-600-normal.woff2)}
+@font-face{font-family:Overpass;font-weight:800;src:url(/node_modules/@fontsource/overpass/files/overpass-latin-800-normal.woff2)}
+@font-face{font-family:Overpass;font-weight:900;src:url(/node_modules/@fontsource/overpass/files/overpass-latin-900-normal.woff2)}
+@font-face{font-family:"Overpass Mono";font-weight:400;src:url(/node_modules/@fontsource/overpass-mono/files/overpass-mono-latin-400-normal.woff2)}
+@font-face{font-family:"Overpass Mono";font-weight:600;src:url(/node_modules/@fontsource/overpass-mono/files/overpass-mono-latin-600-normal.woff2)}
+@font-face{font-family:Gaegu;font-weight:700;src:url(/node_modules/@fontsource/gaegu/files/gaegu-latin-700-normal.woff2)}
+*{box-sizing:border-box;margin:0}html,body{width:100%;height:100%;overflow:hidden;background:#000}
+#picture{position:absolute;inset:0;width:100%;height:100%}
+#type{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;font-family:Overpass,sans-serif;color:#fbf3e8}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<canvas id="picture"></canvas><div id="type"></div>
+<script>document.getElementById("type").style.transform = `scale(${new URLSearchParams(location.search).get("k") ?? 1})`;</script>
+<script type="module" src="/src/film.js"></script>

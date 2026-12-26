@@ -1,0 +1,9 @@
+node_modules/
+tools/apple-model/apple-model
+runs/*.jsonl
+.env
+.DS_Store
+runs/*.library.json
+runs/earlier/
+video/*.mp4
+video/sound/out/

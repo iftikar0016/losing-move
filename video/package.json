@@ -1,0 +1,15 @@
+{
+  "name": "losing-move-film",
+  "private": true,
+  "type": "module",
+  "description": "The demo film, drawn frame by frame. Kept apart from the project so its tools are not needed to run Losing Move.",
+  "dependencies": {
+    "@fontsource/gaegu": "^6.0.0",
+    "@fontsource/overpass": "^6.0.0",
+    "@fontsource/overpass-mono": "^6.0.0",
+    "@fontsource/patrick-hand": "^6.0.0",
+    "gsap": "^3.13.0",
+    "playwright-core": "^1.66.1",
+    "three": "^0.180.0"
+  }
+}

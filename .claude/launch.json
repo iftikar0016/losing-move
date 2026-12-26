@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "losing-move", "runtimeExecutable": "node", "runtimeArgs": ["--env-file-if-exists=.env", "src/cli/serve.js"], "port": 4173 }
+  ]
+}

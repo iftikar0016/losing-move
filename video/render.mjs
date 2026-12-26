@@ -1,0 +1,7 @@
+// Renders part of the film: node render.mjs out.mp4 firstFrame endFrame [scale 1|2|0.6667] [samples]
+import { spawn } from 'node:child_process'; import { studio } from './shoot.mjs';
+const [out, a, b, scale = '1', samples = '64'] = process.argv.slice(2); const FPS = 24; const k = Number(scale); const s = await studio({ scale: k }); await s.open(`w=${Math.round(1920 * k)}&h=${Math.round(1080 * k)}`);
+const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-c:v', 'mjpeg', '-framerate', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', k > 1 ? '9' : '16', '-pix_fmt', k > 1 ? 'yuv444p' : 'yuv420p', '-color_range', 'tv', '-vf', 'scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,setsar=1', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', out], { stdio: ['pipe', 'inherit', 'inherit'] });
+const t0 = Date.now(); const n = Number(b) - Number(a);
+for (let f = Number(a); f < Number(b); f++) { await s.page.evaluate(([t, m]) => window.film.frame(t, { samples: m }), [f / FPS, Number(samples)]); const jpg = await s.grab(k > 1 ? 97 : 90); if (!ff.stdin.write(jpg)) await new Promise((r) => ff.stdin.once('drain', r)); const d = f - Number(a) + 1; if (d % 48 === 0 || d === n) { const sec = (Date.now() - t0) / 1000; console.log(`${out.split('/').pop()} ${d}/${n} ${(sec / d).toFixed(2)}s/frame, ${Math.round((sec / d) * (n - d))}s left`); } }
+ff.stdin.end(); await new Promise((r) => ff.on('close', r)); await s.browser.close(); console.log('done', out);

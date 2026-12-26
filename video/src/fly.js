@@ -1,0 +1,42 @@
+// A toy plane, and clouds pulled out of cotton wool.
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import * as K from './kit.js';
+
+export function plane({ body = '#f7ead6', trim = '#ff6f57', name = 'KESTREL 88' } = {}) {
+  const g = new THREE.Group(); const cream = K.paint(body, { rough: 0.32, coat: 0.7 }); const red = K.paint(trim, { rough: 0.32, coat: 0.7 }); const wood = K.paint('#6d4038'); const dark = K.paint('#2a2036', { rough: 0.2, coat: 1 });
+  // body along x, nose at +x
+  const line = [[0, -2.55], [0.12, -2.5], [0.24, -2.0], [0.42, -1.1], [0.55, -0.2], [0.57, 0.7], [0.52, 1.4], [0.38, 1.95], [0.2, 2.25], [0, 2.34]].map(([r, y]) => new THREE.Vector2(r, y));
+  const hull = K.mesh(new THREE.LatheGeometry(new THREE.SplineCurve(line).getPoints(60), 48), cream, { turn: [0, 0, -Math.PI / 2] }); g.add(hull);
+  // things painted on the hull follow its curve
+  const curve = new THREE.SplineCurve(line).getPoints(400); const R = (x) => { let k = curve.findIndex((p) => p.y >= x); k = Math.max(1, k < 0 ? 400 : k); const a = curve[k - 1]; const b = curve[k]; return K.lerp(a.x, b.x, K.clamp((x - a.y) / Math.max(1e-6, b.y - a.y))); };
+  const patch = (x0, x1, a0, a1, side, lift, material, nx = 40, na = 8) => { const pos = []; const uv = []; const idx = []; for (let i = 0; i <= nx; i++) for (let j = 0; j <= na; j++) { const x = K.lerp(x0, x1, i / nx); const a = K.lerp(a0, a1, j / na); const r = R(x) + lift; pos.push(x, Math.sin(a) * r, side * Math.cos(a) * r); uv.push(side > 0 ? i / nx : 1 - i / nx, j / na); if (i < nx && j < na) { const k = i * (na + 1) + j; const q = [k, k + na + 1, k + 1, k + 1, k + na + 1, k + na + 2]; idx.push(...(side > 0 ? q : q.reverse())); } } const e = new THREE.BufferGeometry(); e.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); e.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); e.setIndex(idx); e.computeVertexNormals(); const m = new THREE.Mesh(e, material); m.receiveShadow = true; g.add(m); return m; };
+  [1, -1].forEach((s) => { patch(-2.2, 1.95, -0.16, -0.05, s, 0.006, red); });
+  const wing = (span, chord, thick) => { const s = new THREE.Shape(); s.moveTo(-chord * 0.5, 0); s.bezierCurveTo(-chord * 0.55, span * 0.5, -chord * 0.4, span * 0.98, -chord * 0.1, span); s.bezierCurveTo(chord * 0.24, span * 1.01, chord * 0.42, span * 0.6, chord * 0.5, 0); const e = new THREE.ExtrudeGeometry(s, { depth: thick, bevelEnabled: true, bevelSize: thick * 0.7, bevelThickness: thick * 0.7, bevelSegments: 4, curveSegments: 18 }); e.rotateX(Math.PI / 2); return e; };
+  [1, -1].forEach((s) => { const w = K.mesh(wing(2.5, 1.0, 0.07), red, { at: [0.35, -0.08, s * 0.32] }); w.scale.z = s; w.rotation.x = -s * 0.07; g.add(w); const t = K.mesh(wing(0.95, 0.55, 0.05), red, { at: [-2.05, 0.12, s * 0.08] }); t.scale.z = s; g.add(t); const pod = K.mesh(new THREE.CapsuleGeometry(0.17, 0.42, 6, 20), cream, { at: [0.72, -0.2, s * 1.25], turn: [0, 0, Math.PI / 2] }); g.add(pod); });
+  const fin = K.mesh(wing(0.95, 0.72, 0.05), red, { at: [-2.05, 0.18, 0], turn: [-Math.PI / 2, 0, 0] }); g.add(fin);
+  const props = [1, -1].map((s) => { const p = new THREE.Group(); p.position.set(1.18, -0.2, s * 1.25); for (let i = 0; i < 3; i++) { const b = K.box(0.03, 0.62, 0.09, wood, { at: [0, 0.31, 0], round: 0.012 }); const h = new THREE.Group(); h.rotation.x = (i / 3) * Math.PI * 2; h.add(b); p.add(h); } p.add(K.mesh(new THREE.SphereGeometry(0.075, 16, 12), red)); g.add(p); return p; });
+  g.add(K.mesh(new THREE.SphereGeometry(0.42, 32, 20, 0, Math.PI * 2, 0, 1.25), dark, { at: [1.36, 0.24, 0], turn: [0, 0, -0.5], size: [0.98, 0.84, 0.92] }));
+  const lit = K.glowing('#ffcf86', 5); const ring = K.paint(trim); [1, -1].forEach((s) => { for (let i = 0; i < 6; i++) { const x = -1.25 + i * 0.4; const a = 0.27; const n = new THREE.Vector3(0, Math.sin(a), s * Math.cos(a)); const at = new THREE.Vector3(x, n.y * R(x), n.z * R(x)); const w = new THREE.Mesh(new THREE.CylinderGeometry(0.083, 0.083, 0.03, 28), lit); w.position.copy(at); w.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n); const o = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.016, 10, 30), ring); o.position.copy(at).addScaledVector(n, 0.012); o.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n); g.add(w, o); } });
+  if (name) { const c = document.createElement('canvas'); c.width = 1400; c.height = 170; const x = c.getContext('2d'); x.fillStyle = trim === '#ff6f57' ? '#b8402f' : '#2b4d70'; x.font = '800 128px Overpass'; x.textAlign = 'center'; x.letterSpacing = '10px'; x.fillText(name, 700, 132); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; const ink = new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.45 }); [1, -1].forEach((s) => patch(-1.55, 1.15, 0.5, 0.86, s, 0.008, ink)); }
+  const beacon = [[-2.45, 1.05, 0, '#ff4a3a'], [0.4, -0.02, 2.86, '#58ff9a'], [0.4, -0.02, -2.86, '#ff4a3a']].map(([a, b, d, col]) => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 10), K.glowing(col, 14)); m.position.set(a, b, d); g.add(m); return m; });
+  g.userData = { props, beacon, live(t) { props.forEach((p, i) => { p.rotation.x = t * (47 + i * 2.3); }); beacon.forEach((b, i) => { b.scale.setScalar(i ? 1 : 0.4 + 1.4 * Math.max(0, Math.sin(t * 6.4)) ** 6); }); } };
+  return g;
+}
+
+const NOISE = `vec3 h3(vec3 p){ p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.xxy + p.yxx) * p.zyx); }
+  float vn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(h3(i).x, h3(i + vec3(1,0,0)).x, f.x), mix(h3(i + vec3(0,1,0)).x, h3(i + vec3(1,1,0)).x, f.x), f.y), mix(mix(h3(i + vec3(0,0,1)).x, h3(i + vec3(1,0,1)).x, f.x), mix(h3(i + vec3(0,1,1)).x, h3(i + vec3(1,1,1)).x, f.x), f.y), f.z); }`;
+/** One tuft of cotton: soft lumps with a fringe of fibres. */
+export function cotton(seed = 1, o = {}) {
+  const r = K.rng(seed); const lumps = []; const n = o.lumps ?? 16; const spread = o.spread ?? [2.6, 0.55, 1.3];
+  for (let i = 0; i < n; i++) { const x = (r() * 2 - 1) * spread[0]; const z = (r() * 2 - 1) * spread[2]; const edge = 1 - 0.55 * (Math.abs(x) / spread[0]) ** 2; const R = (0.62 + r() * 0.6) * edge; const s = new THREE.IcosahedronGeometry(R, 12); s.translate(x, r() * spread[1] + R * 0.25, z); lumps.push(s); }
+  const geo = mergeGeometries(lumps); const p = geo.attributes.position; const nrm = geo.attributes.normal; const w = (x, y, z) => Math.sin(x * 2.1 + seed) * Math.sin(y * 2.7 + 1.3) * Math.sin(z * 2.3 + 0.7) * 0.5 + Math.sin(x * 5.1 + y * 3.3) * Math.sin(z * 4.7 + x * 1.7 + seed) * 0.25;
+  for (let i = 0; i < p.count; i++) { const k = 0.2 * w(p.getX(i), p.getY(i), p.getZ(i)); p.setXYZ(i, p.getX(i) + nrm.getX(i) * k, (p.getY(i) + nrm.getY(i) * k) * (p.getY(i) < 0 ? 0.45 : 1), p.getZ(i) + nrm.getZ(i) * k); }
+  const g = new THREE.Group(); const base = new THREE.MeshStandardMaterial({ color: o.color ?? '#e9ecfa', roughness: 1 }); g.add(K.mesh(geo, base));
+  const shells = o.shells ?? 11; const inst = new THREE.InstancedBufferGeometry(); inst.index = geo.index; inst.setAttribute('position', geo.attributes.position); inst.setAttribute('normal', geo.attributes.normal); inst.instanceCount = shells; inst.setAttribute('layer', new THREE.InstancedBufferAttribute(Float32Array.from({ length: shells }, (_, i) => (i + 1) / shells), 1));
+  const fur = new THREE.MeshStandardMaterial({ color: o.color ?? '#eef0fc', roughness: 1 }); fur.onBeforeCompile = (s) => {
+    s.vertexShader = `attribute float layer; varying float vLayer; varying vec3 vP;\n${s.vertexShader}`.replace('#include <begin_vertex>', `vLayer = layer; vP = position; vec3 comb = vec3(sin(position.y * 5.0 + position.z * 3.0), sin(position.x * 4.0 + 1.0), sin(position.x * 3.0 + position.y * 4.0)) * 0.35; vec3 transformed = position + (normal + comb * layer) * layer * ${(o.length ?? 0.17).toFixed(3)};`);
+    s.fragmentShader = `varying float vLayer; varying vec3 vP; ${NOISE}\n${s.fragmentShader}`.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n float f = vn(vP * 19.0) * 0.6 + vn(vP * 43.0 + 7.0) * 0.4 + 0.12 * (vn(vP * 4.0) - 0.5); if (f < 0.36 + 0.42 * vLayer) discard;');
+  };
+  const m = new THREE.Mesh(inst, fur); m.receiveShadow = true; m.castShadow = false; m.frustumCulled = false; g.add(m); return g;
+}
